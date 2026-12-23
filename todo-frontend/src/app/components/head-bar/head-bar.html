@@ -1,0 +1,17 @@
+<!-- Grille Bootstrap : le titre à gauche, les boutons à droite -->
+<div class="container-fluid container-head-bar">
+  <div class="row align-items-center">
+    <div class="col-12 col-sm-6">
+      <h1>My Todo List</h1>
+    </div>
+    <div class="col-12 col-sm-6 d-flex gap-2 justify-content-sm-end">
+      <!-- (click) : liaison d'événement vers une méthode de la classe -->
+      <button type="button" class="btn btn-dark" (click)="goToTodoList()">Todos</button>
+      <button type="button" class="btn btn-dark" (click)="goToAddTodo()">New</button>
+      <button type="button" class="btn btn-dark" (click)="goToSignIn()">
+        <!-- {{ }} : interpolation. Le texte change selon l'état de connexion -->
+        {{ authService.isConnected() ? 'Sign Out' : 'Sign In' }}
+      </button>
+    </div>
+  </div>
+</div>

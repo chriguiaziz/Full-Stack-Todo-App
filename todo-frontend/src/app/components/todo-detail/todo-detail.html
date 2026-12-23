@@ -1,0 +1,21 @@
+<div class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-box-header">
+      <h5 class="mb-0">Task details</h5>
+      <button type="button" class="btn-close" aria-label="Close" (click)="closed.emit()"></button>
+    </div>
+
+    <p>
+      {{ todo().name }} <strong>Done</strong>
+      <!-- Icône verte si done = true, rouge sinon -->
+      <button type="button" class="icon-btn" title="Changer l'état" (click)="updateTodo(todo())">
+        <fa-icon [icon]="faCheck" [class.text-success]="todo().done" [class.text-danger]="!todo().done" />
+      </button>
+    </p>
+    @if (todo().end_date) {
+      <!-- Pipe date fourni par Angular -->
+      <p>{{ todo().end_date | date: 'fullDate' }}</p>
+    }
+    <p class="mb-0">{{ todo().description }}</p>
+  </div>
+</div>

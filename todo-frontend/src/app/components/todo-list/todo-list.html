@@ -1,0 +1,47 @@
+<div class="container todo-container">
+  <!-- @if : bloc affiché seulement si la condition est vraie -->
+  @if (errorMessage()) {
+    <div class="alert alert-danger">{{ errorMessage() }}</div>
+  }
+
+  <!-- @for : une ligne par tâche. track identifie chaque élément de façon unique -->
+  @for (todo of todos(); track todo._id) {
+    <!-- appTodo = directive (ombre) ; [style.border] + pipe = contour rouge -->
+    <div class="todo-row" appTodo [style.border]="todo.end_date | todo">
+      <span>
+        <!-- [icon] et [class.x] : liaisons de propriété -->
+        <fa-icon class="me-2" [icon]="todo.done ? faCheck : faX"
+                 [class.text-success]="todo.done" [class.text-danger]="!todo.done" />
+        {{ todo.name }}
+      </span>
+      <span class="text-nowrap">
+        <button type="button" class="icon-btn" title="Détails" (click)="showDetail(todo)">
+          <fa-icon [icon]="faList" />
+        </button>
+        <button type="button" class="icon-btn" title="Modifier" (click)="editTodo(todo)">
+          <fa-icon [icon]="faPenToSquare" />
+        </button>
+        <button type="button" class="icon-btn" title="Supprimer" (click)="deleteTodo(todo)">
+          <fa-icon [icon]="faTrash" />
+        </button>
+      </span>
+    </div>
+  } @empty {
+    <p class="text-center text-muted">Aucune tâche.</p>
+  }
+</div>
+
+<!-- Fils 1 : détail. [todo] envoie la donnée au fils, (closed) reçoit ses événements -->
+@if (selectedTodo(); as todo) {
+  <app-todo-detail [todo]="todo" (closed)="selectedTodo.set(null)" (updated)="onTodoUpdated($event)" />
+}
+
+<!-- Fils 2 : modification -->
+@if (todoToUpdate(); as todo) {
+  <app-update-todo [todo]="todo" (closed)="todoToUpdate.set(null)" (updated)="onTodoUpdated($event)" />
+}
+
+<!-- Fils 3 : ajout -->
+@if (showForm()) {
+  <app-todo-template-driven-form (closed)="closeForm()" (added)="closeForm()" />
+}

@@ -1,1 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
+/* Styles globaux : partagés par tous les composants (Bootstrap est chargé dans angular.json) */
+:root {
+  --pink: #d62372;
+}
+
+/* Fenêtre modale : un voile transparent qui couvre l'écran et centre la boîte */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-box {
+  width: min(420px, 92vw);
+  background: #d8c4c4;
+  border-radius: 6px;
+  padding: 16px 20px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.modal-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+}
+
+/* Formulaires (roses, comme sur les figures de l'énoncé) */
+.label-pink {
+  color: var(--pink);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.input-pink {
+  border: 1px solid var(--pink);
+}
+
+/* Bouton qui ne montre que son icône */
+.icon-btn {
+  background: none;
+  border: 0;
+  padding: 4px 8px;
+  cursor: pointer;
+}

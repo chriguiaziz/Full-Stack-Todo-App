@@ -1,0 +1,11 @@
+/* Ces styles ne s'appliquent qu'à ce composant */
+.container-head-bar {
+  background-color: #d62372;
+  color: white;
+  padding: 16px;
+}
+
+.container-head-bar h1 {
+  margin: 0;
+  font-weight: 700;
+}

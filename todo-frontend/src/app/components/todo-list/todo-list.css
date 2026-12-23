@@ -1,0 +1,15 @@
+.todo-container {
+  max-width: 640px;
+  margin-top: 24px;
+}
+
+.todo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #faebd7;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s;
+}
